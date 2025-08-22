@@ -6,9 +6,7 @@ import {engine} from "express-handlebars"
 
 const app = express()
 
-app.engine("handlebars", engine({
-    defaultLayout: "main"
-}))
+app.engine("handlebars", engine())
 
 app.set("view engine", "handlebars")
 app.set('views', "./views")
@@ -24,16 +22,14 @@ app.get("/about", (req, res) => {
 
 
 app.use((req, res) => {
-    res.type("text/plain")
     res.status(404)
-    res.send("404 - Not Found")
+    res.render('404')
 })
 
 app.use((err, req, res, next) => {
     console.log(err.message)
-    res.type('text/plain')
     res.status(500)
-    res.send('500 - Server Error')
+    res.render("500")
 })
 app.listen(port, () => {
     console.log(
