@@ -1,15 +1,21 @@
 import express from "express"
-import path from 'path'
-import fs from 'fs'
 import {engine} from "express-handlebars"
 
-
 const app = express()
+
+const fortunes = [
+    "Conquer your fears or they will conquer you",
+    "Rivers need springs",
+    "Do not fear what you dont know",
+    "You will have a pleasant surpise",
+    "Whenever possible, keep it simple"
+]
 
 app.engine("handlebars", engine())
 
 app.set("view engine", "handlebars")
 app.set('views', "./views")
+app.use(express.static("./public"))
 
 const port = process.env.PORT || 3000;
 app.get('/', (req, res) => {
@@ -17,9 +23,9 @@ app.get('/', (req, res) => {
 })
 
 app.get("/about", (req, res) => {
-    res.render("about")
+    const randomFortune = fortunes[Math.floor(Math.random() * fortunes.length)];
+    res.render("about", {fortune: randomFortune})
 })
-
 
 app.use((req, res) => {
     res.status(404)
