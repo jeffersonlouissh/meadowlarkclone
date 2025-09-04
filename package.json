@@ -5,7 +5,7 @@
   "main": "meadowlark.js",
   "type": "module",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1",
+    "test": "node --experimental-vm-modules node_modules/jest/bin/jest.js",
     "start": "nodemon meadowlark.js"
   },
   "author": "me",
@@ -13,5 +13,8 @@
   "dependencies": {
     "express": "^5.1.0",
     "express-handlebars": "^8.0.3"
+  },
+  "devDependencies": {
+    "jest": "^30.1.1"
   }
 }
